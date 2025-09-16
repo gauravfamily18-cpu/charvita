@@ -1,55 +1,95 @@
-import { ProfileHeader } from "@/components/ProfileHeader";
+import ProfileHeader from "@/components/ProfileHeader";
 import { HeroSection } from "@/components/HeroSection";
 import { DestinationCard } from "@/components/DestinationCard";
 import { BottomNavigation } from "@/components/BottomNavigation";
-import destination1 from "@/assets/destination-1.jpg";
-import destination2 from "@/assets/destination-2.jpg";
-import destination3 from "@/assets/destination-3.jpg";
-
-const recommendedPlaces = [
-  {
-    id: 1,
-    name: "Jaipur City Palace",
-    location: "Rajasthan",
-    rating: 4.8,
-    image: destination1,
-    distance: "2.5 km"
-  },
-  {
-    id: 2,
-    name: "Kerala Backwaters",
-    location: "Alleppey",
-    rating: 4.9,
-    image: destination2,
-    distance: "15 km"
-  },
-  {
-    id: 3,
-    name: "Goa Beaches",
-    location: "North Goa",
-    rating: 4.7,
-    image: destination3,
-    distance: "8 km"
-  }
-];
+import nashikData from "@/data/nashik.json";
+import hotelsData from "@/data/hotels.json";
+import restaurantsData from "@/data/restaurants.json";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const Index = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showAllPlaces, setShowAllPlaces] = useState(false);
+  const [showAllHotels, setShowAllHotels] = useState(false);
+  const [showAllRestaurants, setShowAllRestaurants] = useState(false);
+
+  const filteredPlaces = nashikData.filter((place) =>
+    place.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="min-h-screen bg-background pb-20">
       <ProfileHeader />
-      <HeroSection />
+      <HeroSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       
       <section className="px-4 mt-8">
-        <h3 className="text-xl font-bold text-foreground mb-4">Recommended Places</h3>
+        <div className="flex justify-between items-center mb-4">
+            <h3 className="text-xl font-bold text-foreground">Places to travel</h3>
+            {filteredPlaces.length > 3 && (
+                <Button variant="link" onClick={() => setShowAllPlaces(!showAllPlaces)}>
+                    {showAllPlaces ? 'Show Less' : 'Show All'}
+                </Button>
+            )}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {recommendedPlaces.map((place) => (
+          {(showAllPlaces ? filteredPlaces : filteredPlaces.slice(0, 3)).map((place) => (
             <DestinationCard
               key={place.id}
+              id={place.id}
               name={place.name}
               location={place.location}
               rating={place.rating}
               image={place.image}
               distance={place.distance}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="px-4 mt-8">
+        <div className="flex justify-between items-center mb-4">
+            <h3 className="text-xl font-bold text-foreground">Nearby hotels</h3>
+            {hotelsData.length > 3 && (
+                <Button variant="link" onClick={() => setShowAllHotels(!showAllHotels)}>
+                    {showAllHotels ? 'Show Less' : 'Show All'}
+                </Button>
+            )}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {(showAllHotels ? hotelsData : hotelsData.slice(0, 3)).map((hotel) => (
+            <DestinationCard
+              key={hotel.id}
+              id={hotel.id}
+              name={hotel.name}
+              location={hotel.location}
+              rating={hotel.rating}
+              image={hotel.image}
+              distance={hotel.distance}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="px-4 mt-8">
+        <div className="flex justify-between items-center mb-4">
+            <h3 className="text-xl font-bold text-foreground">Nearby restaurants</h3>
+            {restaurantsData.length > 3 && (
+                <Button variant="link" onClick={() => setShowAllRestaurants(!showAllRestaurants)}>
+                    {showAllRestaurants ? 'Show Less' : 'Show All'}
+                </Button>
+            )}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {(showAllRestaurants ? restaurantsData : restaurantsData.slice(0, 3)).map((restaurant) => (
+            <DestinationCard
+              key={restaurant.id}
+              id={restaurant.id}
+              name={restaurant.name}
+              location={restaurant.location}
+              rating={restaurant.rating}
+              image={restaurant.image}
+              distance={restaurant.distance}
             />
           ))}
         </div>

@@ -1,0 +1,91 @@
+
+[
+  {
+    "id": 301,
+    "name": "The Smoked Vine – Radisson Blu Hotel & Spa Nashik",
+    "location": "Pathardi Phata, Nashik",
+    "rating": 4.6,
+    "image": "https://www.zomato.com/nashik/restaurants/the-smoked-vine",
+    "distance": "6 km"
+  },
+  {
+    "id": 302,
+    "name": "Arbor Kitchen – Four Points by Sheraton",
+    "location": "Indira Nagar, Nashik",
+    "rating": 4.5,
+    "image": "https://www.zomato.com/nashik/fine-dining/arbor-kitchen",
+    "distance": "8 km"
+  },
+  {
+    "id": 303,
+    "name": "Aster",
+    "location": "Pathardi Phata, Nashik",
+    "rating": 4.9,
+    "image": "https://www.zomato.com/nashik/fine-dining/aster",
+    "distance": "4 km"
+  },
+  {
+    "id": 304,
+    "name": "Le Bar Salon",
+    "location": "Radisson Blu, Pathardi Phata, Nashik",
+    "rating": 4.2,
+    "image": "https://www.zomato.com/nashik/fine-dining/le-bar-salon",
+    "distance": "6 km"
+  },
+  {
+    "id": 305,
+    "name": "Citrine – The Gateway Hotel",
+    "location": "Pathardi Phata, Nashik",
+    "rating": 4,
+    "image": "https://www.zomato.com/nashik/fine-dining/citrine-the-gateway-hotel",
+    "distance": "5 km"
+  },
+  {
+    "id": 306,
+    "name": "Malaka Spice",
+    "location": "33/2, Gangapur Shiwar, Veer Sawarkar Nagar, Nashik",
+    "rating": null,
+    "image": "https://zeezest.com/food/best-restaurants-in-nashik-to-visit-to-embark-on-a-culinary-exploration-of-the-city-6130",
+    "distance": "10 km"
+  },
+  {
+    "id": 307,
+    "name": "Sadhana Restaurant – Chulivarchi Misal",
+    "location": "Hardev Bagh, Near Someshwar, Motiwala College Road, Gangapur Road, Satpur, Nashik",
+    "rating": null,
+    "image": "https://traveltriangle.com/blog/best-restaurants-in-nashik/20-Best-Restaurants-In-Nashik-For-The-Foodies-To-Explore.html",
+    "distance": "12 km"
+  },
+  {
+    "id": 308,
+    "name": "Soma at Sula",
+    "location": "Sula Vineyards, Nashik",
+    "rating": null,
+    "image": "https://www.stayvista.com/blog/restaurants-in-nashik-maharashtra/",
+    "distance": "15 km"
+  },
+  {
+    "id": 309,
+    "name": "Al Arabian Express",
+    "location": "Nashik",
+    "rating": null,
+    "image": "https://www.stayvista.com/blog/restaurants-in-nashik-maharashtra/",
+    "distance": "3 km"
+  },
+  {
+    "id": 310,
+    "name": "Cowboy Cafe",
+    "location": "Pathardi Phata, Nashik",
+    "rating": null,
+    "image": "https://www.stayvista.com/blog/restaurants-in-nashik-maharashtra/",
+    "distance": "7 km"
+  },
+  {
+    "id": 311,
+    "name": "Divtya Budhlya Wada",
+    "location": "Nashik",
+    "rating": 4,
+    "image": "https://wanderlog.com/list/geoCategory/75936/best-restaurants-with-a-view-in-nashik",
+    "distance": "9 km"
+  }
+]

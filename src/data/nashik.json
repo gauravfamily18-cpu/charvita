@@ -1,0 +1,83 @@
+
+[
+  {
+    "id": 101,
+    "name": "Trimbakeshwar Shiva Temple",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.6,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/Trimbakeshwar_Temple_Nashik.jpg",
+    "distance": "28 km"
+  },
+  {
+    "id": 102,
+    "name": "Pandavleni Caves",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.5,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Pandav_Leni_Caves%2C_Nashik.jpg",
+    "distance": "8 km"
+  },
+  {
+    "id": 103,
+    "name": "Sula Vineyards",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.3,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Sula_Vineyards_Nashik.jpg",
+    "distance": "15 km"
+  },
+  {
+    "id": 104,
+    "name": "Ramkund",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.4,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Ramkund_Nashik.jpg",
+    "distance": "3 km"
+  },
+  {
+    "id": 105,
+    "name": "Kalaram Temple",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.3,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Kalaram_Temple_Nashik.jpg",
+    "distance": "2.5 km"
+  },
+  {
+    "id": 106,
+    "name": "Someshwar Water Fall",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.2,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Someshwar_Waterfall_Nashik.jpg",
+    "distance": "4.9 km"
+  },
+  {
+    "id": 107,
+    "name": "Anjaneri Hills",
+    "location": "Nashik, Maharashtra",
+    "rating": 3.1,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Anjaneri_Hills_Nashik.jpg",
+    "distance": "24 km"
+  },
+  {
+    "id": 108,
+    "name": "Gangapur Dam",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.5,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Gangapur_Dam_Nashik.jpg",
+    "distance": "13 km"
+  },
+  {
+    "id": 109,
+    "name": "Sita Gufa",
+    "location": "Nashik, Maharashtra",
+    "rating": 3.6,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Sita_Gufa_Nashik.jpg",
+    "distance": "1 km"
+  },
+  {
+    "id": 110,
+    "name": "Saptashrungi Temple",
+    "location": "Nashik, Maharashtra",
+    "rating": 4.5,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Saptashrungi_Temple_Nashik.jpg",
+    "distance": "60 km"
+  }
+]

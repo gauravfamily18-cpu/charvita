@@ -1,0 +1,78 @@
+{
+  "local_events": [
+    {
+      "id": 1,
+      "title": "Nashik MUN 2025",
+      "date": "20-22 September 2025",
+      "location": "Fravashi International Academy, Gangapur Dugaon Road, Nashik",
+      "description": "Student Model United Nations conference. Multiple delegations, debate sessions, workshops.",
+      "category": "Education / Youth Conference",
+      "image": "https://www.dublieu.com/mun-tracker-for-upcoming-muns-in-maharashtra/nashik-mun-2025"
+    },
+    {
+      "id": 2,
+      "title": "Krishithon 2025 & Global Bio & Renewable Energy Expo & Summit 2025",
+      "date": "Dates TBD (2025)",
+      "location": "Nashik",
+      "description": "Expos on agriculture technology, renewable energy etc. Brings innovators, exhibitors, industry experts.",
+      "category": "Exhibition / Tech",
+      "image": "https://www.eventbrite.com/b/india--nasik/science-and-tech"
+    },
+    {
+      "id": 3,
+      "title": "Property & Real Estate Festival / Exhibition",
+      "date": "14 August – 10 October 2025",
+      "location": "ReachOut Art Gallery, Canada Corner, Nashik",
+      "description": "Exhibition of property / real estate offerings, models, talks on housing, investment, design etc.",
+      "category": "Exhibition / Real Estate",
+      "image": "https://www.instagram.com/reel/DNYDqlXo22D"
+    }
+  ],
+  "tour_recommendations": [
+    {
+      "id": 1,
+      "title": "Walking Tour of Historic Old Nashik and Panchwati",
+      "category": "History",
+      "description": "Guided walking tour (~2.5 hrs). Explore Old Nashik streets, “wadas”, riverside ghats, State Archaeology Museum, Kalaram Temple. Includes local snacks & chai.",
+      "image": "https://media.tacdn.com/media/attractions-splice-spp-photos/07/7b/0d/af.jpg",
+      "rating": 5.0,
+      "tags": ["Heritage", "Walking", "Local Life", "Architecture"]
+    },
+    {
+      "id": 2,
+      "title": "Discover the Religious City: Nashik with Wine Tasting Tour",
+      "category": "Culture",
+      "description": "Visit major religious sites (temples, ghats, river), then go to a vineyard in Nashik, taste wine, see vineyard walks. Blends spiritual & food-wine experience.",
+      "image": "https://www.viator.com/Nashik/d50879-ttd",
+      "rating": 5.0,
+      "tags": ["Religion", "Wine", "Sightseeing", "Culture"]
+    },
+    {
+      "id": 3,
+      "title": "Bird Watching at Nandur Madhyameshwar Wildlife Sanctuary",
+      "category": "Adventure",
+      "description": "Short tour (3-4 hours), observe migratory birds, learn about habitat, enjoy the natural wetland scenery.",
+      "image": "https://www.viator.com/Nashik/d50879-ttd",
+      "rating": 5.0,
+      "tags": ["Birds", "Wildlife", "Nature", "Photo-tour"]
+    },
+    {
+      "id": 4,
+      "title": "Romantic Tour in Nashik",
+      "category": "Culture",
+      "description": "A tour designed for couples or romantic experiences — vineyard visits, serene settings, nice dinners.",
+      "image": "https://www.tripadvisor.com/AttractionProductReview-g303883-d21094917-Romantic_tour_in_Nashik-Nashik_Nashik_District_Maharashtra.html",
+      "rating": 4.7,
+      "tags": ["Romance", "Vineyard", "Relaxation", "Culture"]
+    },
+    {
+      "id": 5,
+      "title": "Nashik Tour Packages (2-3 day religious or mixed-experience)",
+      "category": "History",
+      "description": "Multi-day packages covering places like Panchavati, Ramkund, Pandavleni Caves, Trimbakeshwar etc. Combination of religious, heritage & nature.",
+      "image": "https://www.trawell.in/tour-packages/nashik",
+      "rating": 4.6,
+      "tags": ["Temple", "Nature", "Heritage", "Multi-day"]
+    }
+  ]
+}

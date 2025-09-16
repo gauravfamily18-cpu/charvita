@@ -1,0 +1,83 @@
+
+[
+  {
+    "id": 201,
+    "name": "Regenta Resort Soma Vine Village",
+    "location": "Sula Road, Nashik, Maharashtra",
+    "rating": 8.2,
+    "image": "https://www.expedia.co.in/Nashik-Hotels.d7926.Travel-Guide-Hotels/Wanderlust-Resort.36063.Hotel-Information",
+    "distance": "5 km"
+  },
+  {
+    "id": 202,
+    "name": "Ginger Nashik",
+    "location": "Near Satpur MIDC Police Station, Nashik-Trimbakeshwar Road, Nashik",
+    "rating": null,
+    "image": "https://www.tajhotels.com/en-in/destination/hotels-in-nashik/ginger-nashik",
+    "distance": "7 km"
+  },
+  {
+    "id": 203,
+    "name": "Palm Springs Resort",
+    "location": "Pathardi Phata, Nashik",
+    "rating": 4.9,
+    "image": "https://www.tripadvisor.in/Hotel_Review-Palm_Springs_Resort_Nashik",
+    "distance": "3 km"
+  },
+  {
+    "id": 204,
+    "name": "Hotel Grand Rio",
+    "location": "City Centre / Central Nashik",
+    "rating": 8.2,
+    "image": "https://www.booking.com/hotel/in/hotel-grand-rio.html",
+    "distance": "2 km"
+  },
+  {
+    "id": 205,
+    "name": "Treat Hotel Nashik City Center",
+    "location": "City Center, Nashik",
+    "rating": 8.3,
+    "image": "https://www.booking.com/hotel/in/treat-nashik-city-center.html",
+    "distance": "1 km"
+  },
+  {
+    "id": 206,
+    "name": "Beyond by Sula",
+    "location": "Gangapur-Savargaon Road, Nashik",
+    "rating": 4.6,
+    "image": "https://sulavineyards.com/stay-with-us-beyond.php",
+    "distance": "12 km"
+  },
+  {
+    "id": 207,
+    "name": "The One Hotel Nashik",
+    "location": "Near Sundarnarayan Temple, Nashik",
+    "rating": 7.3,
+    "image": "https://www.booking.com/hotel/in/the-one-hotel-nashik.html",
+    "distance": "4 km"
+  },
+  {
+    "id": 208,
+    "name": "Wanderlust Resort",
+    "location": "Nashik region",
+    "rating": 10,
+    "image": "https://www.expedia.co.in/Nashik-Hotels.d7926.Travel-Guide-Hotels/Wanderlust-Resort.36063.Hotel-Information",
+    "distance": "15 km"
+  },
+  {
+    "id": 209,
+    "name": "Radisson Blu Hotel & Spa, Nashik",
+    "location": "Pathardi Phata, Nashik",
+    "rating": null,
+    "image": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-nashik",
+    "distance": "9 km"
+  },
+  {
+    "id": 210,
+    "name": "Freesia Resort by Express Inn",
+    "location": "Near Nashik city, on outskirts",
+    "rating": 7.8,
+    "image": "https://www.booking.com/hotel/in/freesia-resort-by-express-inn-nashik.html",
+    "distance": "11 km"
+  }
+]

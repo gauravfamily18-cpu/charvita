@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Gaurav",
+      "email": "john.doe@example.com",
+      "bio": "Travel Enthusiast",
+      "nationality": "India",
+      "profilePicture": "/placeholder.svg",
+      "tags": [
+        "Explorer",
+        "Heritage Lover"
+      ]
+    }
+  ]
+}

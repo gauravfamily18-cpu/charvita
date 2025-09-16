@@ -1,17 +1,19 @@
+import { useState } from 'react';
 import { ArrowLeft, Languages, Download, Bell, Palette, Shield, DollarSign, Lock } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useNavigate } from "react-router-dom";
 
-const settingsData = [
+const initialSettingsData = [
   {
     id: 1,
     title: "Language & Voice",
     description: "Change app language, voice type, narration speed",
     icon: Languages,
     color: "from-primary to-primary-glow",
-    hasToggle: false
+    hasToggle: false,
+    route: "/settings/language-voice",
   },
   {
     id: 2,
@@ -19,7 +21,8 @@ const settingsData = [
     description: "Manage downloaded guides/maps",
     icon: Download,
     color: "from-secondary to-secondary/80",
-    hasToggle: false
+    hasToggle: false,
+    route: "/settings/offline-downloads",
   },
   {
     id: 3,
@@ -43,7 +46,8 @@ const settingsData = [
     description: "Manage permissions (location, camera, mic), clear cache, delete account",
     icon: Shield,
     color: "from-muted-foreground to-foreground",
-    hasToggle: false
+    hasToggle: false,
+    route: "/settings/data-privacy",
   },
   {
     id: 6,
@@ -51,7 +55,8 @@ const settingsData = [
     description: "Choose INR/USD/EUR, metric vs. imperial units",
     icon: DollarSign,
     color: "from-secondary to-accent",
-    hasToggle: false
+    hasToggle: false,
+    route: "/settings/currency-unit",
   },
   {
     id: 7,
@@ -65,6 +70,17 @@ const settingsData = [
 
 export default function Settings() {
   const navigate = useNavigate();
+  const [settings, setSettings] = useState(
+    initialSettingsData.map(setting => ({ ...setting, enabled: setting.hasToggle ? false : null }))
+  );
+
+  const handleToggleChange = (id) => {
+    setSettings(currentSettings =>
+      currentSettings.map(setting =>
+        setting.id === id ? { ...setting, enabled: !setting.enabled } : setting
+      )
+    );
+  };
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -88,7 +104,7 @@ export default function Settings() {
 
       {/* Settings List */}
       <div className="p-4 space-y-4">
-        {settingsData.map((setting) => (
+        {settings.map((setting) => (
           <Card 
             key={setting.id} 
             className="group hover:shadow-elegant transition-all duration-300 border-border/50 hover:border-primary/20"
@@ -109,7 +125,11 @@ export default function Settings() {
                   </div>
                 </div>
                 {setting.hasToggle && (
-                  <Switch className="mt-2" />
+                  <Switch 
+                    className="mt-2"
+                    checked={setting.enabled}
+                    onCheckedChange={() => handleToggleChange(setting.id)}
+                  />
                 )}
               </div>
             </CardHeader>
@@ -119,6 +139,7 @@ export default function Settings() {
                   variant="ghost" 
                   size="sm" 
                   className="text-primary hover:bg-primary/10 hover:text-primary font-medium"
+                  onClick={() => navigate(setting.route)}
                 >
                   Configure →
                 </Button>

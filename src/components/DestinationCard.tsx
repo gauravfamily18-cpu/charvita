@@ -1,7 +1,9 @@
 import { MapPin, Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
 
 interface DestinationCardProps {
+  id: number;
   name: string;
   location: string;
   rating: number;
@@ -9,9 +11,18 @@ interface DestinationCardProps {
   distance: string;
 }
 
-export function DestinationCard({ name, location, rating, image, distance }: DestinationCardProps) {
+export function DestinationCard({ id, name, location, rating, image, distance }: DestinationCardProps) {
+  const navigate = useNavigate();
+
+  const handleCardClick = () => {
+    navigate(`/destination/${id}`);
+  };
+
   return (
-    <Card className="overflow-hidden bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:scale-105 active:scale-95">
+    <Card 
+      onClick={handleCardClick}
+      className="overflow-hidden bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+    >
       <div className="relative">
         <img 
           src={image} 

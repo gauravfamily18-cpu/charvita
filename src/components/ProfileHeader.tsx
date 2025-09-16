@@ -1,34 +1,34 @@
-import { User, MapPin } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { Button } from "./ui/button";
+import { ArrowLeft } from "lucide-react";
 
-export function ProfileHeader() {
-  const navigate = useNavigate();
-  return (
-    <header className="flex items-center justify-between p-4 bg-gradient-hero text-primary-foreground shadow-elegant">
-      <div className="flex items-center gap-3">
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          className="text-primary-foreground hover:bg-white/20"
-          onClick={() => navigate("/profile")}
-        >
-          <Avatar className="h-10 w-10 border-2 border-white/30">
-            <AvatarImage src="" />
-            <AvatarFallback className="bg-white/20 text-primary-foreground font-semibold">
-              <User className="h-5 w-5" />
-            </AvatarFallback>
-          </Avatar>
-        </Button>
-        <div>
-          <h1 className="font-bold text-lg">Welcome to India</h1>
-          <div className="flex items-center gap-1 text-primary-foreground/90">
-            <MapPin className="h-4 w-4" />
-            <span className="text-sm">Mumbai, Maharashtra</span>
-          </div>
-        </div>
-      </div>
-    </header>
-  );
+interface ProfileHeaderProps {
+    showBackButton?: boolean;
+}
+
+export default function ProfileHeader({ showBackButton = false }: ProfileHeaderProps) {
+    const navigate = useNavigate();
+
+    return (
+        <header className="bg-gradient-primary p-4 text-white">
+            <div className="flex items-center space-x-3">
+                {showBackButton && (
+                    <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="text-white hover:bg-white/20">
+                        <ArrowLeft className="h-5 w-5" />
+                    </Button>
+                )}
+                <div className="flex items-center space-x-3" onClick={() => navigate('/profile')}>
+                    <Avatar className="h-10 w-10 border-2 border-white/50">
+                        <AvatarImage src="/src/assets/01.png" alt="User avatar" />
+                        <AvatarFallback>U</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <h1 className="text-lg font-semibold">Welcome to India</h1>
+                        <span className="text-sm">Nashik, Maharashtra</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+    );
 }

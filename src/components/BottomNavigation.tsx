@@ -1,9 +1,10 @@
-import { Home, Settings, HelpCircle, MoreHorizontal } from "lucide-react";
+import { Home, Settings, HelpCircle, MoreHorizontal, Cloud } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const navItems = [
   { id: 'home', icon: Home, label: 'Home', path: '/' },
+  { id: 'weather', icon: Cloud, label: 'Weather', path: '/weather' },
   { id: 'options', icon: MoreHorizontal, label: 'Options', path: '/options' },
   { id: 'settings', icon: Settings, label: 'Settings', path: '/settings' },
   { id: 'help', icon: HelpCircle, label: 'Help', path: '/help' },
