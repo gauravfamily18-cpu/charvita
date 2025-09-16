@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class MyLogin extends StatefulWidget {
@@ -9,6 +10,27 @@ class MyLogin extends StatefulWidget {
 
 class _MyLoginState extends State<MyLogin> {
   bool rememberMe = false;
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  Future<void> _login() async {
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+      // Navigate to home page on successful login
+      Navigator.pushNamed(context, 'home');
+    } on FirebaseAuthException catch (e) {
+      // Show error message on failed login
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.message ?? 'Login failed'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +68,7 @@ class _MyLoginState extends State<MyLogin> {
                 const Text('Email / Phone Number', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
                 const SizedBox(height: 8),
                 TextFormField(
+                  controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     hintText: 'Enter your email or phone',
@@ -65,6 +88,7 @@ class _MyLoginState extends State<MyLogin> {
                 const Text('Password', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
                 const SizedBox(height: 8),
                 TextFormField(
+                  controller: _passwordController,
                   obscureText: true,
                   decoration: InputDecoration(
                     hintText: 'Enter your password',
@@ -96,9 +120,7 @@ class _MyLoginState extends State<MyLogin> {
                 ),
                 const SizedBox(height: 20),
                 ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushNamed(context, 'home');
-                  },
+                  onPressed: _login,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.lightBlue,
                     padding: const EdgeInsets.symmetric(vertical: 16),
@@ -149,7 +171,7 @@ class _MyLoginState extends State<MyLogin> {
                  Center(
                    child: TextButton(
                     onPressed: () {},
-                    child: const Text('Forgot Password?', style: TextStyle(color: Colors.blue)),
+                    child: const Text('Forgot Password?', style: TextStyle(.color: Colors.blue)),
                                ),
                  ),
                 const SizedBox(height: 12),

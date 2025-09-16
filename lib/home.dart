@@ -1,4 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:location/location.dart';
+import 'weather_service.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -9,13 +14,44 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
+  Map<String, dynamic>? _weatherData;
+  final WeatherService _weatherService = WeatherService('2e32c10e69cdb03c3701d8e9defdd024');
+  final Location _location = Location();
+  LocationData? _locationData;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchLocationAndWeather();
+  }
+
+  Future<void> _fetchLocationAndWeather() async {
+    try {
+      final locationData = await _location.getLocation();
+      setState(() {
+        _locationData = locationData;
+      });
+      final weatherData = await _weatherService.fetchWeather(
+        locationData.latitude!,
+        locationData.longitude!,
+      );
+      setState(() {
+        _weatherData = weatherData;
+      });
+    } catch (e) {
+      print('Error fetching location or weather: $e');
+    }
+  }
 
   void _onItemTapped(int index) {
-    if (index == 4) { // SOS button
+    if (index == 4) {
+      // SOS button
       Navigator.pushNamed(context, 'emergency');
-    } else if (index == 2) { // Search button
+    } else if (index == 2) {
+      // Search button
       Navigator.pushNamed(context, 'search');
-    } else if (index == 3) { // Services button
+    } else if (index == 3) {
+      // Services button
       Navigator.pushNamed(context, 'services');
     } else {
       setState(() {
@@ -27,100 +63,112 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            title: const Text('Home'),
-            actions: [
-              IconButton(
-                icon: const CircleAvatar(
-                  backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=12'),
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: [
+          CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                title: const Text('Home'),
+                actions: [
+                  IconButton(
+                    icon: const CircleAvatar(
+                      backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=12'),
+                    ),
+                    onPressed: () {
+                      Navigator.pushNamed(context, 'profile');
+                    },
+                  ),
+                ],
+                backgroundColor: Colors.white,
+                expandedHeight: 50.0,
+                floating: true,
+                pinned: true,
+              ),
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    _buildInfoCard(
+                      icon: Icons.location_on,
+                      title: 'Current Location',
+                      subtitle: _locationData != null
+                          ? 'Latitude: ${_locationData!.latitude!.toStringAsFixed(4)}° N\nLongitude: ${_locationData!.longitude!.toStringAsFixed(4)}° W'
+                          : 'Fetching location...',
+                      buttonText: 'View Map',
+                      image: 'https://i.imgur.com/4lS1aUN.png',
+                    ),
+                    _buildWeatherCard(),
+                    _buildInfoCard(
+                      icon: Icons.fence,
+                      title: 'Geo-Fencing Status',
+                      subtitle: '3 active boundaries set.',
+                      status: 'Active',
+                      image: 'https://i.imgur.com/4lS1aUN.png',
+                    ),
+                    _buildInfoCard(
+                      icon: Icons.map,
+                      title: 'Offline Maps Available',
+                      subtitle: 'Download maps to navigate safely even without internet access. Your safety, always.',
+                    ),
+                    _buildInfoCard(
+                      icon: Icons.security,
+                      title: 'Local Safety Insights',
+                      subtitle: 'Access community-sourced safety scores and local tips to make informed decisions.',
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.all(16.0),
+                      child: Text(
+                        'Nearby Safe Places',
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    _buildNearbySafePlace(
+                      icon: Icons.local_hospital,
+                      name: 'City Hospital',
+                      type: 'Medical',
+                      safety: '92% Safe',
+                      distance: '1.2 km',
+                    ),
+                    _buildNearbySafePlace(
+                      icon: Icons.local_police,
+                      name: 'Police Station',
+                      type: 'Emergency',
+                      safety: '88% Safe',
+                      distance: '0.8 km',
+                    ),
+                    _buildNearbySafePlace(
+                      icon: Icons.store,
+                      name: 'Safe Haven Cafe',
+                      type: 'Shelter',
+                      safety: '75% Safe',
+                      distance: '0.5 km',
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.all(16.0),
+                      child: Text(
+                        'Quick Shortcuts',
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    _buildQuickShortcut(
+                      icon: Icons.receipt_long,
+                      text: 'Recent Incident Log',
+                      onTap: () {},
+                    ),
+                    _buildQuickShortcut(
+                      icon: Icons.person,
+                      text: 'My Profile',
+                      onTap: () => Navigator.pushNamed(context, 'about'),
+                    ),
+                  ],
                 ),
-                onPressed: () {
-                  Navigator.pushNamed(context, 'profile');
-                },
               ),
             ],
-            backgroundColor: Colors.white,
-            expandedHeight: 50.0,
-            floating: true,
-            pinned: true,
           ),
-          SliverList(
-            delegate: SliverChildListDelegate(
-              [
-                _buildInfoCard(
-                  icon: Icons.location_on,
-                  title: 'Current Location',
-                  subtitle: 'Latitude: 34.0522° N\nLongitude: 118.2437° W',
-                  buttonText: 'View Map',
-                  image: 'https://i.imgur.com/4lS1aUN.png',
-                ),
-                _buildInfoCard(
-                  icon: Icons.fence,
-                  title: 'Geo-Fencing Status',
-                  subtitle: '3 active boundaries set.',
-                  status: 'Active',
-                  image: 'https://i.imgur.com/4lS1aUN.png',
-                ),
-                _buildInfoCard(
-                  icon: Icons.map,
-                  title: 'Offline Maps Available',
-                  subtitle: 'Download maps to navigate safely even without internet access. Your safety, always.',
-                ),
-                _buildInfoCard(
-                  icon: Icons.security,
-                  title: 'Local Safety Insights',
-                  subtitle: 'Access community-sourced safety scores and local tips to make informed decisions.',
-                ),
-                const Padding(
-                  padding: EdgeInsets.all(16.0),
-                  child: Text(
-                    'Nearby Safe Places',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ),
-                _buildNearbySafePlace(
-                  icon: Icons.local_hospital,
-                  name: 'City Hospital',
-                  type: 'Medical',
-                  safety: '92% Safe',
-                  distance: '1.2 km',
-                ),
-                _buildNearbySafePlace(
-                  icon: Icons.local_police,
-                  name: 'Police Station',
-                  type: 'Emergency',
-                  safety: '88% Safe',
-                  distance: '0.8 km',
-                ),
-                _buildNearbySafePlace(
-                  icon: Icons.store,
-                  name: 'Safe Haven Cafe',
-                  type: 'Shelter',
-                  safety: '75% Safe',
-                  distance: '0.5 km',
-                ),
-                const Padding(
-                  padding: EdgeInsets.all(16.0),
-                  child: Text(
-                    'Quick Shortcuts',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ),
-                _buildQuickShortcut(
-                  icon: Icons.receipt_long,
-                  text: 'Recent Incident Log',
-                  onTap: () {},
-                ),
-                _buildQuickShortcut(
-                  icon: Icons.person,
-                  text: 'My Profile',
-                  onTap: () => Navigator.pushNamed(context, 'about'),
-                ),
-              ],
-            ),
-          ),
+          const InteractiveMap(),
+          const Center(child: Text('Search Page')), // Placeholder
+          const Center(child: Text('Services Page')), // Placeholder
+          const Center(child: Text('SOS Page')), // Placeholder
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -150,6 +198,56 @@ class _HomePageState extends State<HomePage> {
         selectedItemColor: Colors.blue,
         unselectedItemColor: Colors.grey,
         onTap: _onItemTapped,
+      ),
+    );
+  }
+
+  Widget _buildWeatherCard() {
+    if (_weatherData == null) {
+      return const Card(
+        margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      );
+    }
+
+    final weatherMain = _weatherData!['weather'][0]['main'];
+    final temp = _weatherData!['main']['temp'];
+
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.wb_sunny, size: 40, color: Colors.orange),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Current Weather',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 4),
+                      Text('$temp°C, $weatherMain'),
+                    ],
+                  ),
+                ),
+                ElevatedButton(
+                  onPressed: () {},
+                  child: const Text('View Forecast'),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -243,6 +341,88 @@ class _HomePageState extends State<HomePage> {
         title: Text(text),
         trailing: const Icon(Icons.arrow_forward_ios),
         onTap: onTap,
+      ),
+    );
+  }
+}
+
+class InteractiveMap extends StatefulWidget {
+  const InteractiveMap({super.key});
+
+  @override
+  State<InteractiveMap> createState() => _InteractiveMapState();
+}
+
+class _InteractiveMapState extends State<InteractiveMap> {
+  final Completer<GoogleMapController> _controller = Completer();
+  final TextEditingController _searchController = TextEditingController();
+  final Location _location = Location();
+
+  static const CameraPosition _kGooglePlex = CameraPosition(
+    target: LatLng(37.42796133580664, -122.085749655962),
+    zoom: 14.4746,
+  );
+
+  void _onMapCreated(GoogleMapController controller) {
+    _controller.complete(controller);
+  }
+
+  Future<void> _liveLocation() async {
+    final GoogleMapController controller = await _controller.future;
+    _location.onLocationChanged.listen((LocationData currentLocation) {
+      controller.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: LatLng(currentLocation.latitude!, currentLocation.longitude!),
+            zoom: 16.0,
+          ),
+        ),
+      );
+    });
+  }
+
+  Future<void> _search() async {
+    // Implement search functionality here
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Live Location Map'),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(kToolbarHeight),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _searchController,
+                    decoration: const InputDecoration(
+                      hintText: 'Search for a location',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.search),
+                  onPressed: _search,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      body: GoogleMap(
+        initialCameraPosition: _kGooglePlex,
+        onMapCreated: _onMapCreated,
+        myLocationEnabled: true,
+        myLocationButtonEnabled: true,
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _liveLocation,
+        child: const Icon(Icons.my_location),
       ),
     );
   }

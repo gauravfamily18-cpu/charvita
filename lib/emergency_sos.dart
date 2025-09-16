@@ -114,7 +114,6 @@ class _EmergencySOSPageState extends State<EmergencySOSPage> {
             const SizedBox(height: 8),
             ElevatedButton(
               onPressed: () {},
-              child: const Text('View Geo-fencing Areas'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.grey[200],
                 foregroundColor: Colors.black,
@@ -122,6 +121,7 @@ class _EmergencySOSPageState extends State<EmergencySOSPage> {
                 elevation: 0,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
+              child: const Text('View Geo-fencing Areas'),
             ),
           ],
         ),

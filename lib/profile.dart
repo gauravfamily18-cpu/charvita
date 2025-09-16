@@ -8,88 +8,46 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  final TextEditingController _nameController = TextEditingController(text: 'Alex Johnson');
+  final TextEditingController _emailController = TextEditingController(text: 'alex.j@example.com');
+  final TextEditingController _phoneController = TextEditingController(text: '+1 555 123 4567');
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile', style: TextStyle(fontWeight: FontWeight.bold)),
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        title: const Text('Profile'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings, color: Colors.black),
-            onPressed: () => Navigator.pushNamed(context, 'settings'),
+            icon: const Icon(Icons.save),
+            onPressed: () {
+              // Save changes
+              Navigator.pop(context);
+            },
           ),
         ],
       ),
-      backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildTextField('Name', 'Alex Johnson'),
-              const SizedBox(height: 16),
-              _buildTextField('Email', 'alex.j@example.com'),
-              const SizedBox(height: 16),
-              _buildTextField('Mobile Number', '+1 555 123 4567'),
-              const SizedBox(height: 32),
-              _buildDigitalIdSection(),
-              const SizedBox(height: 32),
-              _buildChangePassword(),
-              const SizedBox(height: 16),
-              _buildLogoutButton(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTextField(String label, String value) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        TextFormField(
-          initialValue: value,
-          readOnly: true,
-          decoration: InputDecoration(
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDigitalIdSection() {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
+      body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            const Text('Digital Tourist ID', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 16),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network('https://i.imgur.com/O44404P.jpeg', height: 150, fit: BoxFit.cover),
+            const CircleAvatar(
+              radius: 50,
+              backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=12'),
             ),
             const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                OutlinedButton(onPressed: () {}, child: const Text('View')),
-                ElevatedButton(onPressed: () {}, child: const Text('Download')),
-              ],
+            _buildTextField('Name', _nameController),
+            const SizedBox(height: 16),
+            _buildTextField('Email', _emailController),
+            const SizedBox(height: 16),
+            _buildTextField('Mobile Number', _phoneController),
+            const SizedBox(height: 32),
+            const Spacer(),
+            TextButton(
+              onPressed: () {
+                // Handle logout
+              },
+              child: const Text('Logout', style: TextStyle(color: Colors.red)),
             ),
           ],
         ),
@@ -97,26 +55,12 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _buildChangePassword() {
-    return ListTile(
-      title: const Text('Change Password'),
-      trailing: const Icon(Icons.arrow_forward_ios),
-      onTap: () {},
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: BorderSide(color: Colors.grey[300]!)),
-    );
-  }
-
-  Widget _buildLogoutButton() {
-    return ElevatedButton(
-      onPressed: () {
-        Navigator.pushNamedAndRemoveUntil(context, 'login', (route) => false);
-      },
-      child: const Text('Logout'),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.blue[300],
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+  Widget _buildTextField(String label, TextEditingController controller) {
+    return TextFormField(
+      controller: controller,
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
       ),
     );
   }

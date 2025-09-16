@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:myapp/login.dart';
-import 'package:myapp/register.dart';
-import 'package:myapp/home.dart';
-import 'package:myapp/emergency_sos.dart';
-import 'package:myapp/search.dart';
-import 'package:myapp/services.dart';
-import 'package:myapp/about.dart';
-import 'package:myapp/profile.dart';
-import 'package:myapp/settings.dart';
+import 'home.dart';
+import 'profile.dart';
+import 'services.dart';
+import 'emergency.dart';
+import 'search_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,17 +16,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: 'login',
+      title: 'Safety App',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const HomePage(),
       routes: {
-        'login': (context) => const MyLogin(),
-        'register': (context) => const MyRegister(),
-        'home': (context) => const HomePage(),
-        'emergency': (context) => const EmergencySOSPage(),
-        'search': (context) => const SearchPage(),
-        'services': (context) => const ServicesPage(),
-        'about': (context) => const AboutPage(),
-        'profile': (context) => const ProfilePage(),
-        'settings': (context) => const SettingsPage(),
+        '/profile': (context) => const ProfilePage(),
+        '/services': (context) => const ServicesPage(),
+        '/emergency': (context) => const EmergencyPage(),
+        '/search': (context) => const SearchPage(),
+        '/about': (context) => const ProfilePage(), // Also linking about to profile
       },
     );
   }

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class MyRegister extends StatefulWidget {
@@ -9,6 +10,38 @@ class MyRegister extends StatefulWidget {
 
 class _MyRegisterState extends State<MyRegister> {
   bool _isSwitched = false;
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+
+  Future<void> _register() async {
+    if (_passwordController.text != _confirmPasswordController.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Passwords do not match'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    try {
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+      // Navigate to home page on successful registration
+      Navigator.pushNamed(context, 'home');
+    } on FirebaseAuthException catch (e) {
+      // Show error message on failed registration
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(e.message ?? 'Registration failed'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +96,7 @@ class _MyRegisterState extends State<MyRegister> {
                 const Text('Email', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
                 const SizedBox(height: 8),
                 TextFormField(
+                  controller: _emailController,
                   decoration: InputDecoration(
                     hintText: 'example@safepath.com',
                     border: OutlineInputBorder(
@@ -103,6 +137,7 @@ class _MyRegisterState extends State<MyRegister> {
                 const Text('Password', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
                 const SizedBox(height: 8),
                 TextFormField(
+                  controller: _passwordController,
                   obscureText: true,
                   decoration: InputDecoration(
                     hintText: '••••••••',
@@ -124,6 +159,7 @@ class _MyRegisterState extends State<MyRegister> {
                 const Text('Confirm Password', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
                 const SizedBox(height: 8),
                 TextFormField(
+                  controller: _confirmPasswordController,
                   obscureText: true,
                   decoration: InputDecoration(
                     hintText: '••••••••',
@@ -189,7 +225,7 @@ class _MyRegisterState extends State<MyRegister> {
 
                 // Register Button
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _register,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.lightBlueAccent,
                     minimumSize: const Size(double.infinity, 50),
